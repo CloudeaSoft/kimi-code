@@ -1418,13 +1418,16 @@ export class DaemonKimiWebApi implements KimiWebApi {
 
   async listWorkspaceDirectory(
     workspace: string,
-    input: { path?: string; depth?: number; showHidden?: boolean; allowIgnoredGlobs?: string[]; allowExternalSymlinks?: boolean },
+    input: Parameters<KimiWebApi['listWorkspaceDirectory']>[1],
   ): Promise<{
     items: FsEntry[];
     childrenByPath?: Record<string, FsEntry[]>;
     truncated: boolean;
   }> {
     const body: Record<string, unknown> = { workspace };
+    if (input.limit !== undefined) body['limit'] = input.limit;
+    if (input.followGitignore !== undefined) body['follow_gitignore'] = input.followGitignore;
+    if (input.excludeGlobs !== undefined) body['exclude_globs'] = input.excludeGlobs;
     if (input.path !== undefined) body['path'] = input.path;
     if (input.depth !== undefined) body['depth'] = input.depth;
     if (input.showHidden !== undefined) body['show_hidden'] = input.showHidden;

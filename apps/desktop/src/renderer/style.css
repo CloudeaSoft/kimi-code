@@ -638,3 +638,190 @@ html[data-menu-open] *::before,
 html[data-menu-open] *::after {
   -webkit-app-region: no-drag !important;
 }
+
+
+
+#app .app .custom-titlebar {
+  background: transparent;
+  backdrop-filter: blur(4px);
+}
+
+/* Sidebar */
+#app .app .side {
+  backdrop-filter: blur(4px);
+}
+
+/* Sidebar internal surfaces */
+#app .app .side .sidebar-actions,
+#app .app .side .side-footer {
+  background: transparent;
+}
+
+/* Conversation area */
+#app .app .con {
+  background: transparent;
+  /* backdrop-filter: blur(4px); */
+}
+
+#app .app .con .panes {
+  background: transparent;
+  /* backdrop-filter: blur(4px); */
+}
+
+#app .app .panes .composer-card {
+  background: transparent;
+  backdrop-filter: blur(4px);
+}
+
+.ui-menu.user-menu,
+.ui-menu.user-submenu {
+  background: transparent;
+  backdrop-filter: blur(16px);
+}
+
+.ui-dialog,
+.settings-tabs,
+.settings-group {
+  background: color-mix(
+    in srgb,
+    var(--color-surface) 30%,
+    transparent
+  ) !important;
+  backdrop-filter: blur(16px);
+}
+
+
+:root {
+  --wallpaper-chrome-opacity: 56%;
+  --wallpaper-reading-opacity: 72%;
+  --wallpaper-floating-opacity: 84%;
+  --wallpaper-blur: 18px;
+}
+
+#app .app {
+  --wallpaper-overlay: 60%;
+  background-color: transparent;
+}
+
+#app .app :is(.custom-titlebar, .side) {
+  background: color-mix(
+    in srgb,
+    var(--color-sidebar-bg) var(--wallpaper-chrome-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--wallpaper-blur)) saturate(125%);
+  backdrop-filter: blur(var(--wallpaper-blur)) saturate(125%);
+}
+
+#app .app .side :is(.ch, .sidebar-actions, .side-footer) {
+  background: transparent;
+}
+
+#app .app .con {
+  background: color-mix(in srgb, var(--color-surface) 66%, transparent);
+  /* -webkit-backdrop-filter: blur(12px) saturate(115%);
+  backdrop-filter: blur(12px) saturate(115%); */
+}
+
+#app .app .con :is(.panes, .chat-layout, .chat-main, .chat-scroll) {
+  background: transparent;
+}
+
+#app .app :is(.chat-header, .ui-panel-header) {
+  background: color-mix(in srgb, var(--color-bg) 33%, transparent);
+  -webkit-backdrop-filter: blur(var(--wallpaper-blur));
+  backdrop-filter: blur(var(--wallpaper-blur));
+}
+
+#app .app .composer-card {
+  background: color-mix(in srgb, var(--color-surface-raised) 56%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+
+#app .app .global-preview {
+  background: color-mix(
+    in srgb,
+    var(--color-bg) var(--wallpaper-reading-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--wallpaper-blur));
+  backdrop-filter: blur(var(--wallpaper-blur));
+}
+
+#app .app .global-preview :is(.pt-shell, .pt-body, .pt-body .sc, .file-preview, .fp-code, .fp-table-wrap) {
+  background: transparent;
+}
+
+#app .app .session-info.is-sidebar {
+  background: color-mix(in srgb, var(--color-bg) 33%, transparent);
+  -webkit-backdrop-filter: blur(var(--wallpaper-blur));
+  backdrop-filter: blur(var(--wallpaper-blur));
+}
+
+#app .app .session-info.is-floating {
+  background: color-mix(
+    in srgb,
+    var(--color-surface-raised) var(--wallpaper-floating-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+#app .app .terminal-panel {
+  background: color-mix(
+    in srgb,
+    var(--color-bg) var(--wallpaper-reading-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--wallpaper-blur));
+  backdrop-filter: blur(var(--wallpaper-blur));
+}
+
+#app .app .terminal-panel .tp {
+  background: transparent;
+}
+
+body .ui-menu,
+html .ui-menu.user-menu,
+html .ui-menu.user-submenu {
+  background: color-mix(
+    in srgb,
+    var(--color-surface-raised) var(--wallpaper-floating-opacity),
+    transparent
+  ) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+
+.ui-dialog {
+  background: color-mix(
+    in srgb,
+    var(--color-surface-raised) var(--wallpaper-floating-opacity),
+    transparent
+  ) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  backdrop-filter: blur(24px) saturate(130%);
+}
+
+.settings-tabs {
+  background: color-mix(in srgb, var(--color-surface) 56%, transparent) !important;
+}
+
+.settings-group,
+.setting-card {
+  background: color-mix(in srgb, var(--color-surface) 62%, transparent) !important;
+}
+
+.ui-toast,
+.sheet-panel,
+#app .app .dock-work-panel {
+  background: color-mix(
+    in srgb,
+    var(--color-surface-raised) var(--wallpaper-floating-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+}

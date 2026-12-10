@@ -84,6 +84,7 @@ import { sessionDisplayStatus, type SessionDisplayStatus } from '@moonshot-ai/ap
 import { Icon, IconButton, installImeCompositionLatch, StatusDot } from '@moonshot-ai/app-ui';
 import { hasCustomTitleBar, hasDesktopBridge, isMacosDesktop, isWindowsDesktop } from '@moonshot-ai/app-core/lib';
 import CustomTitleBar from './components/window/CustomTitleBar.vue';
+import WallpaperBackground from './components/WallpaperBackground.vue';
 import HistoryNavButtons from './components/window/HistoryNavButtons.vue';
 import TerminalDropZone from './components/terminal/TerminalDropZone.vue';
 import TerminalPanel from './components/terminal/TerminalPanel.vue';
@@ -2564,6 +2565,7 @@ function openPr(url: string): void {
       }"
       :inert="showOnboarding"
     >
+    <WallpaperBackground />
     <CustomTitleBar
       v-if="hasCustomTitleBar"
       :fullscreen="isFullscreen"
@@ -3046,10 +3048,11 @@ function openPr(url: string): void {
   flex: 1;
   min-height: 0;
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto 0 minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto;
-  background: var(--color-bg);
+  background: transparent;
   color: var(--color-text);
   overflow: clip;
   box-sizing: border-box;

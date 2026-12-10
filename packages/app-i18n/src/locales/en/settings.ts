@@ -3,6 +3,7 @@ export default {
   close: 'Close (Esc)',
   tabs: {
     general: 'General',
+    background: 'Background',
     browser: 'Browser',
     agent: 'Agent & Sessions',
     account: 'Account',
@@ -14,6 +15,19 @@ export default {
     shortcuts: 'Hotkeys',
     plugins: 'Plugins',
     lab: 'Lab',
+  },
+  background: {
+    folder: 'Image folder',
+    folderHint: 'Enter an absolute path on the machine running Kimi Code. Leave it empty to use the built-in wallpapers.',
+    seconds: 'Rotation interval (seconds)',
+    apply: 'Apply',
+    applied: 'Applied',
+    invalidPath: 'Enter an absolute folder path.',
+    invalidInterval: 'Enter a whole number of seconds between 1 and 2147483.',
+    folderError: 'Cannot read the folder. Check the path and read permissions.',
+    empty: 'No supported images in this folder. Choose a folder with JPG, PNG, WebP, AVIF, BMP, or GIF files.',
+    imageError: 'The images in this folder could not be read or decoded.',
+    invalidSettings: 'Saved background settings are invalid. Using the defaults.',
   },
   hosts: {
     title: 'SSH hosts',

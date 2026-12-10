@@ -3,6 +3,7 @@ export default {
   close: '关闭 (Esc)',
   tabs: {
     general: '通用',
+    background: '背景',
     browser: '浏览器',
     agent: '智能体与会话',
     account: '账户',
@@ -14,6 +15,19 @@ export default {
     shortcuts: '快捷键',
     plugins: '插件',
     lab: '实验室',
+  },
+  background: {
+    folder: '图片文件夹',
+    folderHint: '填写运行 Kimi Code 的机器上的绝对路径。留空使用内置壁纸。',
+    seconds: '轮换间隔（秒）',
+    apply: '应用',
+    applied: '已应用',
+    invalidPath: '请输入文件夹的绝对路径。',
+    invalidInterval: '请输入 1 到 2147483 之间的整数秒数。',
+    folderError: '无法读取文件夹，请检查路径和读取权限。',
+    empty: '此文件夹没有支持的图片。支持 JPG、PNG、WebP、AVIF、BMP 和 GIF。',
+    imageError: '文件夹中的图片无法读取或解码。',
+    invalidSettings: '保存的背景设置无效，已使用默认设置。',
   },
   hosts: {
     title: 'SSH 主机',

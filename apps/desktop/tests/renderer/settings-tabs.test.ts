@@ -7,11 +7,13 @@ describe('visibleSettingsTabs', () => {
       SETTINGS_TABS.map((tab) => tab.id),
     );
     expect(SETTINGS_TABS.find((tab) => tab.id === 'plugins')?.icon).toBe('plugin');
+    expect(visibleSettingsTabs(true, false).map(tab => tab.id)).toContain('background');
   });
 
   it('hides the browser, remote control, and shortcuts tabs without the desktop bridge', () => {
     expect(visibleSettingsTabs(false, false).map((tab) => tab.id)).toEqual([
       'general',
+      'background',
       'account',
       'agent',
       'providers',
@@ -27,6 +29,7 @@ describe('visibleSettingsTabs', () => {
   it('also hides the plugins tab when unsupported without the desktop bridge', () => {
     expect(visibleSettingsTabs(false, true).map((tab) => tab.id)).toEqual([
       'general',
+      'background',
       'account',
       'agent',
       'providers',

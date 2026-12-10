@@ -22,6 +22,7 @@ import {
 import { BottomSheet, BrowserTabTitleSetting, FontSettingsPage, FontSettingsRow, ProvidersPanel, useSettingsSubpage } from '@moonshot-ai/app-components';
 import type { FontTarget } from '@moonshot-ai/app-core/composables';
 import LanguageSwitcher from '../settings/LanguageSwitcher.vue';
+import BackgroundSettings from '../settings/BackgroundSettings.vue';
 import PlanUsageCard from '../settings/PlanUsageCard.vue';
 import { formatTokens } from '@moonshot-ai/app-core/lib';
 import { Avatar, Badge, Button, Icon, SegmentedControl, Spinner, Switch } from '@moonshot-ai/app-ui';
@@ -79,7 +80,7 @@ const props = withDefaults(
   },
 );
 
-const view = ref<'main' | 'providers'>('main');
+const view = ref<'main' | 'providers' | 'background'>('main');
 const fontPage = useSettingsSubpage<FontTarget>();
 const fontPageTarget = fontPage.page;
 const runningSendRowRef = ref<HTMLElement | null>(null);
@@ -323,11 +324,11 @@ function toggleAutoSessionTitle(): void {
 <template>
   <BottomSheet
     :model-value="modelValue"
-    :title="view === 'providers' ? t('settings.tabs.providers') : t('mobile.settingsTitle')"
+    :title="view === 'main' ? t('mobile.settingsTitle') : t(`settings.tabs.${view}`)"
     :close-on-esc="!isConfirmOpen && effortSwitchConfirmPending === null && fontPageTarget === null"
     @update:model-value="emit('update:modelValue', $event)"
   >
-    <template v-if="view === 'providers'">
+    <template v-if="view !== 'main'">
       <button type="button" class="srow back-row" @click="view = 'main'">
         <Icon name="chevron-left" size="sm" aria-hidden="true" />
         <span class="srow-main">
@@ -335,7 +336,8 @@ function toggleAutoSessionTitle(): void {
         </span>
       </button>
       <div class="providers-page">
-        <ProvidersPanel @login="emit('login')" />
+        <BackgroundSettings v-if="view === 'background'" />
+        <ProvidersPanel v-else @login="emit('login')" />
       </div>
     </template>
     <div v-else-if="fontPageTarget" class="font-page">
@@ -459,6 +461,10 @@ function toggleAutoSessionTitle(): void {
       </div>
 
       <BrowserTabTitleSetting v-if="!desktopBridge" source-panel="mobile_settings" />
+      <button type="button" class="srow" @click="view = 'background'">
+        <span class="srow-label">{{ t('settings.tabs.background') }}</span>
+        <span class="chev">›</span>
+      </button>
 
       <div class="srow read-only pref">
         <span class="srow-main">

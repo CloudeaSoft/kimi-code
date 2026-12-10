@@ -2,6 +2,7 @@ import type { IconName } from '@moonshot-ai/app-ui/icons';
 
 export type SettingsTab =
   | 'general'
+  | 'background'
   | 'browser'
   | 'agent'
   | 'account'
@@ -23,6 +24,7 @@ export interface SettingsTabDef {
 
 export const SETTINGS_TABS: readonly SettingsTabDef[] = [
   { id: 'general', labelKey: 'settings.tabs.general', icon: 'sliders' },
+  { id: 'background', labelKey: 'settings.tabs.background', icon: 'image' },
   { id: 'account', labelKey: 'settings.tabs.account', icon: 'user' },
   { id: 'agent', labelKey: 'settings.tabs.agent', icon: 'robot' },
   { id: 'providers', labelKey: 'settings.tabs.providers', icon: 'bolt' },

@@ -7,6 +7,7 @@ import { serverEndpointLabel } from '../../api/config';
 import { useDialogFocus } from '@moonshot-ai/app-components';
 import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
 import LanguageSwitcher from './LanguageSwitcher.vue';
+import BackgroundSettings from './BackgroundSettings.vue';
 import { BrowserTabTitleSetting, FontSettingsPage, FontSettingsRow, GlobalAgentsMdSetting, useSettingsSubpage } from '@moonshot-ai/app-components';
 import type { FontTarget } from '@moonshot-ai/app-core/composables';
 import ShortcutsPanel from './ShortcutsPanel.vue';
@@ -1083,6 +1084,9 @@ defineExpose({ confirmDiscard });
             </div>
           </section>
           </div>
+        </section>
+        <section v-if="activeTab === 'background'" class="panel">
+          <BackgroundSettings />
         </section>
         <section v-if="activeTab === 'hosts'" class="panel">
           <HostsPanel

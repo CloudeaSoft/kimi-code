@@ -749,13 +749,6 @@ defineExpose({ loadForEdit, insertQuote, insertScreenshotAnnotation, insertPathM
   left: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-bg) 0%, transparent),
-    color-mix(in srgb, var(--color-bg) 30%, transparent) 21px,
-    color-mix(in srgb, var(--color-bg) 70%, transparent) 45px,
-    var(--color-bg) var(--veil)
-  );
 }
 
 .chat-dock > * {
