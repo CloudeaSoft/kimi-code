@@ -2052,6 +2052,9 @@ function settleMainTurnEnd(entry: ConversationEntry, turn: ConversationTurn): vo
     void authStore().handleBusinessMembershipRevoked();
   }
   if (turn.kind !== 'agent') return;
+  if (authStore().usageAccount?.membership === 'member' && isLocalManagedSession(sessionId)) {
+    void authStore().getUsage({ force: true });
+  }
   scheduleSessionRowRefresh(sessionId);
   onMainTurnEnd(sessionId, turnResult(turn) === 'completed' ? 'idle' : 'aborted', {
     firstTurn: turn.ordinal === 0,
@@ -4035,17 +4038,7 @@ export function useKimiWebClient() {
     pollOAuthLogin: modelProvider.pollOAuthLogin,
     cancelOAuthLogin: modelProvider.cancelOAuthLogin,
     getOAuthRegion: modelProvider.getOAuthRegion,
-    getUsage: async () => {
-      const result = await modelProvider.getUsage();
-      if (
-        result.kind === 'error' &&
-        isBusinessMembershipRevokedCode(result.errorCode) &&
-        authStore().signedIn
-      ) {
-        void authStore().handleBusinessMembershipRevoked();
-      }
-      return result;
-    },
+    getUsage: authStore().getUsage,
     logout: authStore().logout,
   };
 }

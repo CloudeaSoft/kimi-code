@@ -21,6 +21,7 @@ import { SearchSessionsDialog } from '@moonshot-ai/app-components';
 import UpdateIndicator from './UpdateIndicator.vue';
 import DebugMenu from './DebugMenu.vue';
 import UserMenu from './UserMenu.vue';
+import UsageMeter from './UsageMeter.vue';
 import HistoryNavButtons from './window/HistoryNavButtons.vue';
 import { RcDeviceSwitcher, SessionListPanel, useAnchoredMenu } from '@moonshot-ai/app-components';
 import { hasCustomTitleBar, hasDesktopBridge, isLinuxDesktop, isMacosDesktop } from '@moonshot-ai/app-core/lib';
@@ -461,6 +462,7 @@ function onLogoClick(): void {
             @open-feedback="emit('openFeedback')"
           />
         </div>
+        <UsageMeter />
         <IconButton
           class="side-footer-settings"
           size="sm"

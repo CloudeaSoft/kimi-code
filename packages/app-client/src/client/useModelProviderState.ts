@@ -4,7 +4,7 @@ import { hasUnresolvedSessionReferences, resolveSessionReferences, withSessionRe
 
 import { computed, watch, type ComputedRef } from 'vue';
 import { DaemonApiError, isSessionOccupiedError } from '@moonshot-ai/app-core/api';
-import type { AddProviderInput, AppCatalogProvider, AppMessage, AppModel, AppProvider, AppProviderDetail, AppSession, DeleteProviderResult, ImportCatalogProviderInput, ImportCustomRegistryInput, KimiWebApi, ManagedQuotaResult, OAuthLoginStartResult, OAuthRegion, ProviderRefreshResult, ThinkingLevel, UpdateProviderInput } from '@moonshot-ai/app-core/api';
+import type { AddProviderInput, AppCatalogProvider, AppMessage, AppModel, AppProvider, AppProviderDetail, AppSession, DeleteProviderResult, ImportCatalogProviderInput, ImportCustomRegistryInput, KimiWebApi, OAuthLoginStartResult, OAuthRegion, ProviderRefreshResult, ThinkingLevel, UpdateProviderInput } from '@moonshot-ai/app-core/api';
 import { logError, logWarn, providerDisplayName } from '@moonshot-ai/app-core/lib';
 import { attachmentsToContent } from './attachmentsToContent';
 import { newPromptId } from './promptId';
@@ -582,14 +582,6 @@ export function useModelProviderState(
     } catch {}
   }
 
-  async function getUsage(): Promise<ManagedQuotaResult> {
-    try {
-      return await api().getUsage();
-    } catch (err) {
-      return { kind: 'error', message: err instanceof Error ? err.message : String(err) };
-    }
-  }
-
   function setThinking(level: ThinkingLevel): void {
     const next = applyThinkingLevel(level);
     void persistSessionProfile({ thinking: next });
@@ -631,7 +623,6 @@ export function useModelProviderState(
     pollOAuthLogin,
     cancelOAuthLogin,
     getOAuthRegion,
-    getUsage,
     setThinking,
   };
 }

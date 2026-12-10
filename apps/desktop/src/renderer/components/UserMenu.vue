@@ -3,7 +3,9 @@ import { computed, nextTick, onBeforeUnmount, ref, watch, type ComponentPublicIn
 import { useI18n } from 'vue-i18n';
 import FeedbackIcon from '~icons/kimi/feedback';
 import UserMenuWorkspaceItem from './UserMenuWorkspaceItem.vue';
-import type { ManagedQuotaResult, ManagedWorkspace } from '../api/types';
+import type { ManagedWorkspace } from '../api/types';
+import { authStore } from '@moonshot-ai/app-client/stores';
+import { storeToRefs } from 'pinia';
 import { showWorkspaceSwitchFailureToast } from '../lib/workspaceSwitchToast';
 import { toast, useKimiWebClient, type ColorScheme } from '@moonshot-ai/app-client/client';
 import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
@@ -144,7 +146,6 @@ async function onSelectWorkspace(ws: ManagedWorkspace): Promise<void> {
       : ({ kind: 'business', businessId: ws.businessId } as const);
   const outcome = await client.switchManagedWorkspace(target, ws.name);
   if (outcome.ok) {
-    usageResult.value = null;
     closeMenu();
     toast({
       variant: 'success',
@@ -400,20 +401,8 @@ function positionSubmenu(): void {
   };
 }
 
-const usageLoading = ref(false);
-const usageResult = ref<ManagedQuotaResult | null>(null);
-let usageFetchGeneration = 0;
-
-async function loadUsage(): Promise<void> {
-  const generation = ++usageFetchGeneration;
-  usageLoading.value = true;
-  try {
-    const result = await client.getUsage();
-    if (generation === usageFetchGeneration) usageResult.value = result;
-  } finally {
-    if (generation === usageFetchGeneration) usageLoading.value = false;
-  }
-}
+const { usageLoading, usageResult } = storeToRefs(authStore());
+const loadUsage = client.getUsage;
 
 watch([usageLoading, usageResult], async () => {
   if (openSubmenu.value !== 'usage') return;

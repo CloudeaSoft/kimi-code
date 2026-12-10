@@ -1,7 +1,8 @@
 import { getClientApi } from '../client/api';
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef, watch } from 'vue';
 import { defineStore } from 'pinia';
 import type {
+  ManagedQuotaResult,
   ManagedUserInfo,
   ManagedWorkspace,
   ManagedWorkspacesResult,
@@ -77,6 +78,45 @@ export const useAuthStore = defineStore('kimi.auth', () => {
   const currentManagedWorkspace = computed<ManagedWorkspace | null>(
     () => managedWorkspaces.value.find((entry) => entry.current) ?? null,
   );
+  const userId = computed(() => managedUserInfo.value?.userId);
+  const workspaceKey = computed(() => currentManagedWorkspace.value?.key);
+  const usageAccount = computed(() => signedIn.value && switchingWorkspaceKey.value === null
+    ? { userId: userId.value, workspaceKey: workspaceKey.value, membership: managedMembership.value }
+    : null);
+  const usageResult = shallowRef<ManagedQuotaResult | null>(null);
+  const usageLoading = ref(false);
+  let usageFlight: Promise<ManagedQuotaResult> | null = null;
+
+  watch(usageAccount, () => {
+    usageFlight = null;
+    usageResult.value = null;
+    usageLoading.value = false;
+  }, { flush: 'sync' });
+
+  async function fetchUsage(): Promise<ManagedQuotaResult> {
+    try {
+      return await getClientApi().getUsage();
+    } catch (err) {
+      return { kind: 'error', message: err instanceof Error ? err.message : String(err) };
+    }
+  }
+
+  async function getUsage(options?: { force: boolean }): Promise<ManagedQuotaResult> {
+    if (usageFlight !== null && !options?.force) return usageFlight;
+    const flight = fetchUsage();
+    usageFlight = flight;
+    usageLoading.value = true;
+    const result = await flight;
+    if (usageFlight === flight) {
+      usageFlight = null;
+      usageLoading.value = false;
+      usageResult.value = result;
+      if (result.kind === 'error' && isBusinessMembershipRevokedCode(result.errorCode) && signedIn.value) {
+        void handleBusinessMembershipRevoked();
+      }
+    }
+    return result;
+  }
 
   let checkAuthFlight: Promise<AuthCheckResult> | null = null;
   let checkAuthDirty = false;
@@ -544,6 +584,10 @@ export const useAuthStore = defineStore('kimi.auth', () => {
 
   return {
     managedProviderStatus,
+    usageAccount,
+    usageResult,
+    usageLoading,
+    getUsage,
     managedUserInfo,
     managedMembership,
     managedWorkspaces,

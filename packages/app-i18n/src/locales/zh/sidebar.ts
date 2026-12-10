@@ -139,4 +139,8 @@ export default {
   rcDevicesLoadFailed: '设备列表加载失败',
   openDirectoryAria: '在文件管理器中打开 {path}',
   openDirectoryFailed: '无法打开目录',
+  usageHour: '{n}h',
+  usageMonth: '月',
+  fiveHourRemaining: '5小时额度 · 剩余{pct}%',
+  monthRemaining: '月额度 · 剩余{pct}%',
 };

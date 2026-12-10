@@ -140,4 +140,8 @@ export default {
   rcDevicesLoadFailed: 'Failed to load devices',
   openDirectoryAria: 'Open {path} in the file manager',
   openDirectoryFailed: 'Couldn’t open folder',
+  usageHour: '{n}h',
+  usageMonth: 'M',
+  fiveHourRemaining: '5-hour quota · {pct}% remaining',
+  monthRemaining: 'Monthly quota · {pct}% remaining',
 } as const;
